@@ -1,110 +1,65 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#0C0D12">
 	<title>x ʙɴsᴡ x</title>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200&family=Playfair+Display:ital,wght@1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-	<link rel="stylesheet" type="text/css" href="styles/style.css">
-	<link rel="icon" type="image/png" href="https://img.icons8.com/office/72/lightning-bolt.png"/>
-	<!-- <script src="js/timedate.js" defer></script> -->
-	<!-- <script src="js/crypto.js" defer></script> -->
-	<script src="js/stockIndex.js" defer></script>
-	<!-- <script src="js/cryptobtc.js" defer></script> -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles/style.css">
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffcc00' d='M36 4L10 36h18l-4 24 30-34H36z'/%3E%3C/svg%3E">
+	<script src="js/links.js" defer></script>
+	<script src="js/clock.js" defer></script>
+	<script src="js/ticker.js" defer></script>
 	<script src="js/weather.js" defer></script>
 </head>
 
 <body>
-
-
-	<div id="main_window">
-		<div class="top">
-			<a class="top_text" href="https://www.binance.com/en/trade/ETH_AUD?layout=pro">
-				<span id="crypto" class="sp-infolink-hover"></span>
+	<main id="main_window">
+		<header class="top">
+			<a class="top_text" href="https://www.coinbase.com/price/ethereum" rel="noopener noreferrer">
+				<span id="ticker"></span>
 			</a>
-			<a class="top_text" href="https://openweathermap.org/city/2147714">
-				<span id="weather" style="float: right;"></span>
+			<a class="top_text weather-link" href="https://openweathermap.org/city/2147714" rel="noopener noreferrer">
+				<span id="weather"></span>
 			</a>
-		</div>
-		<img id=leftImg src="assets/img/Sequence 05_3.gif" class="image" id="leftimg">
-		<div id="content">
-			<h1 class="title">Welcome back, Ben</h1>
-			
-			<div id="date">
-					<script type="text/javascript">
-						function doDate() {
-							var str = "";
-							var months = new Array("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December");
-							var clock = new Date();
-							var now = new Date();
+		</header>
 
-							str += months[clock.getMonth()] + " " + now.getDate() + ", " + clock.getFullYear() + " | " + ("0" + now.getHours()).slice(-2) +":" + ("0" + now.getMinutes()).slice(-2) + ":" + ("0" + now.getSeconds()).slice(-2);
-							document.getElementById("date").innerHTML = str;
-						}
-						setInterval(doDate, 1000);
-						doDate();
-					</script>
-				</div>
-
-			<div id="web_search">
-				<form action="https://www.google.com/search" method="GET">
-					<label for="q">></label>
-					<input autofocus
-					id="q"
-					name="q"
-					type="search"
-					placeholder="search with google...">
-				</form>
-
+		<div class="window-body">
+			<div class="media-pane">
+				<!-- Tip: Converting Sequence 05_3.gif (26 MB) to an MP4/WebM <video autoplay loop muted playsinline> will cut load size by ~90%. -->
+				<img id="leftImg" src="assets/img/Sequence%2005_3.gif" class="image" alt="Animated artwork" decoding="async">
 			</div>
 
-			<nav>
+			<div id="content">
+				<h1 class="title">Welcome back, Ben</h1>
+				<time id="date"></time>
 
-				<div id=links_container>
-					<ul><a class="subtitle">Entertainment</a>
-						<li><a href="https://www.youtube.com">youtube</a></li>
-						<li><a href="https://www.reddit.com">reddit</a></li>
-						<li><a href="https://www.twitch.tv">twitch</a></li>
-						<li><a href="http://dribbble.com">dribbble</a></li>
-						<li><a href="https://www.primevideo.com">prime</a></li>				
-					</ul>
-
-					<ul><a class="subtitle">Social</a>
-						<li><a href="https://web.whatsapp.com">whatsapp</a></li>
-						<li><a href="https://twitter.com/home">twitter</a></li>
-						<li><a href="https://www.facebook.com">facebook</a></li>
-						<li><a href="https://www.messenger.com/t/3215908245115710">messenger</a></li>
-					</ul>
-					<ul>
-						<a class="subtitle">Misc</a>
-						<li><a href="https://www.google.com/maps">maps</a></li>
-						<li><a href="https://www.pushbullet.com">pushbullet</a></li>
-						<li><a href="https://makerworld.com/en">makerworld</a></li>
-						<li><a href="https://docs.google.com/spreadsheets/u/1/">sheets</a></li>
-						<li><a href="https://chat.openai.com">chatgpt</a></li>
-						<li><a href="http://homeassistant.local:8123">home asst</a></li>
-					</ul>
-					<ul>
-						<a class="subtitle">Shopping</a>
-						<li><a href="https://www.ozbargain.com.au">ozbargain</a></li>
-						<li><a href="https://www.amazon.com.au">amazon au</a></li>
-						<li><a href="https://www.ebay.com.au">ebay au</a></li>
-						<li><a href="https://au.camelcamelcamel.com">camelcamelcamel</a></li>
-					</ul>
+				<div id="web_search">
+					<form action="https://www.google.com/search" method="GET" role="search" autocomplete="off">
+						<label for="q" aria-label="Search Google">&gt;</label>
+						<input
+							id="q"
+							name="q"
+							type="search"
+							placeholder="search with google...">
+					</form>
 				</div>
-			</nav>
-		</div>
-	</div>
 
-	<div class="bottom">
-		<p class="credits">
-			<a href="https://www.benjaminsow.com">Photo by Benjamin Sow</a>
+				<nav id="links_container" aria-label="Bookmarks"></nav>
+			</div>
+		</div>
+	</main>
+
+	<footer class="bottom">
+		<p class="contacts">
+			<a href="https://github.com/bensow/stortpoge" rel="noopener noreferrer">GitHub Repo</a>
 		</p>
-
-		<div class="contacts">
-			<p>
-				<a href="https://github.com/bensow/stortpoge">GitLab Repo</a> | <a href="https://twitter.com/wolfiiy">Twitter</a> | <a href="https://youtube.com/DarkWolfiiy">YouTube</a> | <a href="D:\Downloads\wlfys-minimal-startpage-master">Source Code</a>
-			</p>
-		</div>
-	</div>
+		<p class="credits">
+			<a href="https://www.benjaminsow.com" rel="noopener noreferrer">Photo by Benjamin Sow</a>
+		</p>
+	</footer>
 </body>
 </html>
